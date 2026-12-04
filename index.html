@@ -247,6 +247,31 @@ html{scroll-behavior:smooth}body{overflow-x:hidden}button{touch-action:manipulat
 }
 @media(max-width:380px){.mobile-nav{grid-template-columns:1fr 1fr}.mobile-nav button{padding:8px;font-size:12px}.tile{font-size:11px;padding:8px 6px}.panel{grid-template-columns:1fr}.sorter{grid-template-columns:1fr}.sorter .deck{grid-column:auto}.bin{min-height:90px}}
 @media(hover:none){.opt:hover:not(:disabled){transform:none}.btn:hover{transform:none}.tile:hover:not(:disabled){background:var(--cream)}}
+
+.guide{display:flex;gap:10px;align-items:flex-start;background:#FFF7E6;border:1px dashed #C9A96E;border-radius:12px;padding:10px 14px;margin:4px 0 14px;font-size:14px;line-height:1.5}
+.guide b{white-space:nowrap;color:#8A5A1F}
+.dd-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}
+.dd-pool{display:flex;flex-direction:column;gap:8px;min-height:40px}
+.dd-card{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;cursor:grab;user-select:none;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.dd-card.sel{border-color:var(--red,#ED1B2E);background:#FFF0F1}
+.dd-card.dragging{opacity:.45}
+.dd-card.placed{cursor:default;font-size:13px;box-shadow:none}
+.dd-card.placed.ok{border-color:var(--ok);background:#E8F6EF}
+.dd-card.placed.no{border-color:var(--bad);background:#FDECEE}
+.dd-zones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dd-zone{border:2px dashed #C9A96E;border-radius:14px;padding:10px;background:#FFFBF3;min-height:220px;cursor:pointer;transition:background .15s}
+.dd-zone.over{background:#FFF0D6;border-style:solid}
+.dd-head{font-size:13px;margin-bottom:8px;color:#5a4636}
+.dd-list{display:flex;flex-direction:column;gap:6px}
+.opt.picked{border-color:#C9A96E;background:#FFF3DC;box-shadow:0 0 0 2px #C9A96E inset}
+.btn.confirm[disabled]{opacity:.45;cursor:not-allowed}
+.tile.lvl{display:flex;flex-direction:column;align-items:flex-start}
+.tile.bad{border-color:var(--bad);background:#FDECEE}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pcard{min-height:96px;border:1.5px solid var(--line);border-radius:14px;background:var(--cream);font-weight:700;font-size:14px;padding:10px}
+.pcard .pf{display:flex;flex-direction:column;align-items:center;font-size:30px}.pcard .pf small{font-size:12px;color:var(--muted)}
+.pcard .pb{display:none}.pcard.open{background:#E8F6EF;border-color:var(--ok)}.pcard.open .pf{display:none}.pcard.open .pb{display:block}
+@media(max-width:760px){.dd-wrap{grid-template-columns:1fr}.dd-zones{grid-template-columns:1fr 1fr;gap:8px}.dd-zone{min-height:150px;padding:8px}.dd-head{font-size:12px}.dd-card{font-size:13px;padding:9px}.guide{flex-direction:column;gap:2px;font-size:13px}.pgrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -259,7 +284,7 @@ html{scroll-behavior:smooth}body{overflow-x:hidden}button{touch-action:manipulat
    <div>
     <div class="eb">🧭 BẢN ĐỒ KHÁM PHÁ</div>
     <h1>TỌA ĐỘ <span>VỮNG TIẾN</span></h1>
-    <div class="sub">4 điểm đến • 20 thử thách • 1 hành trình khám phá</div>
+    <div class="sub">4 điểm đến • 15 thử thách • 1 hành trình khám phá</div>
    </div>
    <div class="overall"><b id="ovText">Hành trình: 0/4 tọa độ</b><div class="bar"><i id="ovBar"></i></div></div>
   </div>
@@ -292,7 +317,7 @@ html{scroll-behavior:smooth}body{overflow-x:hidden}button{touch-action:manipulat
   </div></div>
   <div class="mobile-nav" id="mobileNav" aria-label="Chọn tọa độ"></div>
     <div class="maprow">
-   <div class="legend"><b>Cách chơi:</b> Chọn một tọa độ trên bản đồ để mở chặng. Hoàn thành thử thách để thắp sáng tọa độ. Tọa độ 04 là thử thách tổng hợp 20 câu.</div>
+   <div class="legend"><b>Cách chơi:</b> Chọn một tọa độ trên bản đồ để mở chặng. Hoàn thành thử thách để thắp sáng tọa độ. Tọa độ 04 là thử thách tổng hợp 15 câu.</div>
    <button class="reset" onclick="resetAll()">↺ Làm lại hành trình</button>
   </div>
  </div>
@@ -342,7 +367,7 @@ const NODES=[
  {id:'bv',x:200,y:420,n:'01',name:'Bảo vệ',icon:'🛡️',color:'#ED1B2E',meta:'3 quyền lợi · Kích hoạt lá chắn'},
  {id:'dt',x:470,y:230,n:'02',name:'Đầu tư',icon:'📈',color:'#C9A96E',meta:'4 quyền lợi · Kiến tạo giá trị'},
  {id:'lh',x:780,y:420,n:'03',name:'Linh hoạt',icon:'🧭',color:'#6B4E3D',meta:'10 quyền · Trung tâm điều khiển'},
- {id:'rv',x:1030,y:230,n:'04',name:'Chinh phục',icon:'🏆',color:'#2B2523',meta:'20 câu hỏi · Thử thách cuối'}
+ {id:'rv',x:1030,y:230,n:'04',name:'Chinh phục',icon:'🏆',color:'#2B2523',meta:'15 câu hỏi · Thử thách cuối'}
 ];
 function renderMap(){
  const g=$('#nodes');g.innerHTML='';
@@ -394,6 +419,7 @@ function openStation(id){
  $('#stIcon').textContent=cur.icon;$('#stEb').textContent=cur.eb;$('#stName').textContent=cur.name;
  runMission();
 }
+const GUIDE={"QLBH Tử vong": "Chạm một độ tuổi ở cột trái → chạm mức chi trả tương ứng ở cột phải. Ghép hết 6 cặp để hoàn thành.", "QLBH TTTBVV": "Kéo từng thẻ đặc điểm thả vào nhóm quyền lợi phù hợp. Trên điện thoại: chạm thẻ → chạm nhóm.", "QLBH TTTBVV Không Do UTTG GĐS": "Đọc tình huống → chọn 1 đáp án → bấm “Chốt đáp án” → bấm “Mốc tiếp theo”.", "Sản phẩm bán cùng": "Chạm lần lượt từng thẻ quà để mở tên sản phẩm. Mở đủ 7 thẻ để hoàn thành.", "Quỹ LKĐV": "Chạm một quỹ ở cột trái → chạm mức độ rủi ro tương ứng ở cột phải. Ghép theo thứ tự bất kỳ.", "Đáo hạn hợp đồng": "Chọn 1 đáp án → bấm “Chốt đáp án” → bấm “Mốc tiếp theo”.", "Thưởng Tăng Trưởng & Gắn Kết": "Chạm một mảnh ghép bên dưới → chạm ô phù hợp trong bảng.", "Điều kiện nhận thưởng": "Đọc tình huống → chọn đáp án → bấm “Tình huống tiếp”.", "10 yêu cầu của khách hàng": "① Chạm quyền phù hợp trên bảng điều khiển → ② chọn quy định đúng → bấm “Yêu cầu tiếp theo”."};
 function drawSteps(){
  const box=$('#stSteps');box.innerHTML='';
  cur.missions.forEach((m,i)=>box.append(h('div',{class:'step'+(i<mi?' ok':i===mi?' cur':'')},h('span',{class:'dot'},i<mi?'✓':String(i+1)),m.step)));
@@ -404,6 +430,7 @@ function runMission(){
  if(mi>=cur.missions.length){finishStation();return}
  const m=cur.missions[mi];
  st.append(h('div',{class:'mtitle'},h('div',null,h('h3',null,m.title),h('p',null,m.intro)),h('span',{class:'chip'},'Thử thách '+(mi+1)+'/'+cur.missions.length)));
+ if(GUIDE[m.step])st.append(h('div',{class:'guide'},h('b',null,'🎮 Cách chơi'),h('span',null,GUIDE[m.step])));
  const body=h('div');st.append(body);
  m.run(body,()=>{
   const take=h('div',{class:'take'},h('div',{class:'k'},'📌 GHI NHỚ'),h('ul',null,m.take.map(t=>h('li',null,t))));
@@ -438,9 +465,9 @@ function matchGame(box,{left,right,pairs,lh,rh},done){
   if(b.classList.contains('ok'))return;
   if(!sel){toast('Chọn một ô bên trái trước');return}
   if(pairs[sel]===x.id){lb[sel].classList.remove('sel');lb[sel].classList.add('ok');b.classList.add('ok');lb[sel].disabled=true;b.disabled=true;sel=null;left_n--;if(!left_n){box.append(h('div',{class:'fb good'},miss?`✓ Hoàn thành! Bạn đã ghép đúng tất cả (${miss} lần chọn chưa đúng).`:'✓ Xuất sắc! Ghép đúng tất cả ngay từ lần đầu.'));done()}}
-  else{miss++;bump(b,'bad');bump(lb[sel],'bad');toast('Chưa khớp, thử lại nhé')}
+  else{miss++;bump(b,'bad');bump(lb[sel],'bad');toast('Chưa đúng')}
  };R.append(b)});
- wrap.append(L,R);box.append(h('p',{class:'hint'},'Chọn một ô bên trái, sau đó chọn ô tương ứng bên phải.'),wrap);
+ wrap.append(L,R);box.append(wrap);
 }
 
 // 1b) Nối hết rồi xem bảng đáp án
@@ -466,24 +493,39 @@ function matchDefer(box,{left,right,pairs,lh,rh},done){
  wrap.append(L,R);box.append(h('p',{class:'hint'},'Nối toàn bộ mã sản phẩm với tên sản phẩm, sau đó xem bảng đáp án.'),wrap,act);paint();
 }
 
-// 2) Phân loại: lật từng thẻ, đưa vào 1 trong 2 ngăn
+// 1c) Khám phá sản phẩm bán cùng (không dùng mã sản phẩm)
+function productExplore(box,{names},done){
+ const seen=new Set();const grid=h('div',{class:'pgrid'});const cnt=h('div',{class:'hint'},'Đã mở 0/'+names.length+' thẻ');
+ names.forEach((n,i)=>{const b=h('button',{class:'pcard'},h('span',{class:'pf'},'🎁',h('small',null,'Thẻ '+(i+1))),h('span',{class:'pb'},n));
+  b.onclick=()=>{if(seen.has(i))return;seen.add(i);b.classList.add('open');cnt.textContent='Đã mở '+seen.size+'/'+names.length+' thẻ';if(seen.size===names.length)done()};grid.append(b)});
+ box.append(grid,cnt);
+}
+
+// 2) Phân loại: kéo thả thẻ vào 1 trong 2 nhóm
 function sortGame(box,{bins,cards},done){
- const deckCards=shuffle(cards);let i=0,miss=0;
- const wrap=h('div',{class:'sorter'});
- const binEls=bins.map((b,k)=>{const e=h('button',{class:'bin','aria-label':'Đưa vào: '+b.t},h('h4',null,(k?'→ ':'← ')+b.t),h('small',null,b.s||''));e.onclick=()=>drop(k);return e});
- const card=h('div',{class:'card'}),cnt=h('div',{class:'count'});
- const deck=h('div',{class:'deck'},cnt,card,h('div',{class:'arrows'},h('button',{onclick:()=>drop(0)},'← '+bins[0].short),h('button',{onclick:()=>drop(1)},bins[1].short+' →')));
- wrap.append(binEls[0],deck,binEls[1]);
- const fb=h('div');
- box.append(h('p',{class:'hint'},'Đọc thẻ đặc điểm và đưa vào đúng ngăn (bấm vào ngăn hoặc dùng phím ← →).'),wrap,fb);
- function paint(){if(i>=deckCards.length){card.textContent='🎯 Đã phân loại xong!';cnt.textContent='';return}card.textContent=deckCards[i].t;cnt.textContent=`THẺ ${i+1}/${deckCards.length}`;card.style.animation='none';void card.offsetWidth;card.style.animation=''}
- function drop(k){
-  if(i>=deckCards.length)return;const c=deckCards[i];
-  if(c.b===k){binEls[k].append(h('div',{class:'mini'},'✓ '+c.t));bump(binEls[k],'flash-ok');fb.innerHTML='';i++;paint();if(i>=deckCards.length){document.removeEventListener('keydown',key);fb.append(h('div',{class:'fb good'},miss?`✓ Hoàn thành! (${miss} lần đặt nhầm)`:'✓ Xuất sắc! Phân loại chính xác toàn bộ.'));done()}}
-  else{miss++;bump(binEls[k],'flash-bad');fb.innerHTML='';fb.append(h('div',{class:'fb no'},'✕ Chưa đúng. '+(c.why||'Thử ngăn còn lại.')))}
+ const deck=shuffle(cards);let placed=0,miss=0,sel=null;
+ const pool=h('div',{class:'dd-pool'});const fb=h('div');
+ const zones=bins.map((bn,k)=>{const z=h('div',{class:'dd-zone'},h('div',{class:'dd-head'},h('b',null,bn.t)),h('div',{class:'dd-list'}));
+  z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over')});
+  z.addEventListener('dragleave',()=>z.classList.remove('over'));
+  z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');const id=e.dataTransfer.getData('text/plain');const c=pool.querySelector('[data-i="'+id+'"]');if(c)put(c,k)});
+  z.addEventListener('click',()=>{if(sel)put(sel,k)});return z});
+ deck.forEach((c,i)=>{const el=h('div',{class:'dd-card',draggable:'true','data-i':String(i),tabindex:'0'},c.t);
+  el.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',String(i));el.classList.add('dragging')});
+  el.addEventListener('dragend',()=>el.classList.remove('dragging'));
+  el.addEventListener('click',e=>{e.stopPropagation();pool.querySelectorAll('.dd-card').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');sel=el});
+  pool.append(el)});
+ function put(el,k){
+  const c=deck[+el.dataset.i];const ok=c.b===k;
+  el.classList.remove('sel');el.removeAttribute('draggable');el.removeAttribute('tabindex');el.replaceWith(el.cloneNode(true));
+  const card=h('div',{class:'dd-card placed '+(ok?'ok':'no')},(ok?'✓ ':'✕ ')+c.t);
+  zones[c.b].querySelector('.dd-list').append(card);sel=null;placed++;
+  fb.innerHTML='';
+  if(!ok){miss++;fb.append(h('div',{class:'fb no'},'✕ Chưa đúng · Đáp án đúng: '+bins[c.b].t))}
+  pool.querySelectorAll('.dd-card').forEach(x=>{if(x.dataset.i===el.dataset.i)x.remove()});
+  if(placed===deck.length){fb.innerHTML='';fb.append(h('div',{class:'fb '+(miss?'no':'good')},'Hoàn thành · Đúng '+(deck.length-miss)+'/'+deck.length+' thẻ'));done()}
  }
- function key(e){if(!document.body.contains(wrap)){document.removeEventListener('keydown',key);return}if(e.key==='ArrowLeft')drop(0);if(e.key==='ArrowRight')drop(1)}
- document.addEventListener('keydown',key);paint();
+ box.append(h('div',{class:'dd-wrap'},h('div',{class:'dd-poolbox'},h('div',{class:'col'},h('h4',null,'THẺ ĐẶC ĐIỂM')),pool),h('div',{class:'dd-zones'},zones)),fb);
 }
 
 // 3) Chuỗi mốc tình huống
@@ -491,37 +533,49 @@ function stepGame(box,{scene,facts,steps},done){
  const sc=h('div',{class:'scenario'},h('div',{class:'k'},'TÌNH HUỐNG'),h('p',null,scene));
  if(facts)sc.append(h('div',{class:'facts'},facts.map(f=>h('span',null,f))));
  const calc=h('div',{class:'calc'});const area=h('div');
- box.append(sc,calc,area);let k=0;
+ box.append(sc,calc,area);let k=0,right=0;
  function ask(){
-  area.innerHTML='';const s=steps[k];
+  area.innerHTML='';const s=steps[k];let pickd=null;
   area.append(h('div',{class:'q'},`📍 Mốc ${k+1}/${steps.length} · ${s.q}`));
   const opts=h('div',{class:'opts'+(s.two?' two':'')});
-  (s.keep?s.o:shuffle(s.o)).forEach(o=>{const b=h('button',{class:'opt'},o.t);b.onclick=()=>{
-   if(o.c){[...opts.children].forEach(x=>x.disabled=true);b.classList.add('ok');
-    area.append(h('div',{class:'fb good'},'✓ '+(s.ok||'Chính xác!')));
-    if(s.chip)calc.append(h('span',null,s.chip));
-    k++;setTimeout(()=>{if(k<steps.length)ask();else done()},k<steps.length?900:200)}
-   else{b.classList.add('bad');b.disabled=true;const old=area.querySelector('.fb.no');if(old)old.remove();area.append(h('div',{class:'fb no'},'✕ '+(o.w||'Chưa đúng, thử lại.')))}
-  };opts.append(b)});
-  area.append(opts);
+  const list=s.keep?s.o:shuffle(s.o);
+  const okBtn=h('button',{class:'btn confirm',disabled:''},'✓ Chốt đáp án');
+  list.forEach(o=>{const b=h('button',{class:'opt'},o.t);b.onclick=()=>{[...opts.children].forEach(x=>x.classList.remove('picked'));b.classList.add('picked');pickd={o,b};okBtn.disabled=false};opts.append(b)});
+  okBtn.onclick=()=>{
+   if(!pickd)return;[...opts.children].forEach(x=>x.disabled=true);okBtn.remove();
+   const good=!!pickd.o.c;pickd.b.classList.remove('picked');
+   const ci=list.findIndex(x=>x.c);opts.children[ci].classList.add('ok');
+   if(good){right++;area.append(h('div',{class:'fb good'},'✓ Chính xác'))}
+   else{pickd.b.classList.add('bad');area.append(h('div',{class:'fb no'},'✕ Chưa đúng · Đáp án đúng: '+list[ci].t))}
+   if(s.chip)calc.append(h('span',null,s.chip));
+   const nb=h('button',{class:'btn',style:'margin-top:12px',onclick:()=>{k++;if(k<steps.length)ask();else{area.innerHTML='';area.append(h('div',{class:'fb '+(right===steps.length?'good':'no')},'Hoàn thành · Đúng '+right+'/'+steps.length+' mốc'));done()}}},k<steps.length-1?'Mốc tiếp theo →':'Hoàn tất →');
+   area.append(nb);
+  };
+  area.append(opts,h('div',{class:'actions'},okBtn));
  }
  ask();
 }
 
 // 4) Bậc thang thứ tự
 function ladderGame(box,{levels,items},done){
- let pos=0,miss=0;const order=[...items].sort((a,b)=>a.rank-b.rank);
- const rungs=h('div',{class:'rungs'});const rs=levels.map(l=>{const r=h('div',{class:'rung'},h('span',{class:'lv'},l),h('span',null,''));rungs.append(r);return r});
- const pool=h('div',{class:'pool'});const fb=h('div');
- function mark(){rs.forEach((r,i)=>r.classList.toggle('next',i===pos))}
- shuffle(items).forEach(it=>{const b=h('button',{class:'fund'},it.t);b.onclick=()=>{
-  const need=order[pos].rank;
-  if(it.rank===need){rs[pos].classList.add('fill');rs[pos].lastChild.innerHTML='<b>'+it.t+'</b>';b.disabled=true;pos++;mark();
-   if(pos>=order.length){fb.innerHTML='';fb.append(h('div',{class:'fb good'},miss?`✓ Đã xếp xong bậc thang! (${miss} lần chọn nhầm)`:'✓ Xuất sắc! Xếp đúng toàn bộ bậc thang.'));done()}}
-  else{miss++;bump(b,'bad');fb.innerHTML='';fb.append(h('div',{class:'fb no'},'✕ Chưa đúng bậc. Hãy tìm quỹ có mức rủi ro thấp nhất trong các quỹ còn lại.'))}
- };pool.append(b)});
- mark();
- box.append(h('p',{class:'hint'},'Bấm lần lượt từng quỹ theo mức RỦI RO ĐẦU TƯ / LỢI NHUẬN KỲ VỌNG từ THẤP đến CAO.'),h('div',{class:'ladder'},h('div',null,h('div',{class:'col'},h('h4',null,'QUỸ PRULINK')),pool),h('div',null,h('div',{class:'col'},h('h4',null,'BẬC THANG (THẤP → CAO)')),rungs)),fb);
+ const lv=[...new Set(levels)];let sel=null,placed=0,miss=0;const res={};
+ const L=h('div',{class:'col'},h('h4',null,'QUỸ PRULINK'));const R=h('div',{class:'col'},h('h4',null,'MỨC ĐỘ RỦI RO'));
+ const fb=h('div');const fbtn={};
+ shuffle(items).forEach(it=>{const b=h('button',{class:'tile'},it.t);b.onclick=()=>{if(b.disabled)return;Object.values(fbtn).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=it};fbtn[it.t]=b;L.append(b)});
+ lv.forEach((name,k)=>{const b=h('button',{class:'tile lvl'},h('b',null,name),h('small',null,''));b.onclick=()=>{
+   if(!sel){toast('Chọn một quỹ bên trái trước');return}
+   const correct=levels[sel.rank-1];const ok=correct===name;
+   const fbt=fbtn[sel.t];fbt.classList.remove('sel');fbt.classList.add(ok?'ok':'bad');fbt.disabled=true;
+   fbt.textContent=(ok?'✓ ':'✕ ')+sel.t+' → '+correct;
+   res[sel.t]=ok;if(!ok)miss++;placed++;
+   fb.innerHTML='';if(!ok)fb.append(h('div',{class:'fb no'},'✕ Chưa đúng · Đáp án đúng: '+sel.t+' – '+correct));
+   sel=null;
+   if(placed===items.length){fb.innerHTML='';
+    const tb=h('table',{class:'ans'},h('tr',null,h('th',null,'MỨC ĐỘ RỦI RO ĐẦU TƯ / LỢI NHUẬN KỲ VỌNG'),h('th',null,'QUỸ PRULINK')));
+    lv.forEach(n=>{const fs=[...items].sort((a,b)=>a.rank-b.rank).filter(x=>levels[x.rank-1]===n);tb.append(h('tr',null,h('td',null,h('b',null,n)),h('td',null,fs.map(x=>x.t).join(' · '))))});
+    fb.append(h('div',{class:'fb '+(miss?'no':'good')},'Hoàn thành · Ghép đúng '+(items.length-miss)+'/'+items.length+' quỹ'),h('div',{class:'board',style:'margin-top:12px'},tb));done()}
+  };R.append(b)});
+ box.append(h('div',{class:'match'},L,R),fb);
 }
 
 // 5) Lắp mốc vào bảng
@@ -534,9 +588,9 @@ function slotGame(box,{cols,rows,tokens},done){
    if(s.classList.contains('ok'))return;if(!sel){toast('Chọn một mảnh ghép bên dưới trước');return}
    if(sel.textContent===v){s.textContent=v;s.classList.add('ok');sel.classList.add('used');sel.classList.remove('sel');sel=null;left--;fb.innerHTML='';
     if(!left){fb.append(h('div',{class:'fb good'},miss?`✓ Bảng mốc thưởng đã hoàn chỉnh! (${miss} lần đặt nhầm)`:'✓ Xuất sắc! Lắp đúng toàn bộ mốc thưởng.'));done()}}
-   else{miss++;bump(s,'bad');fb.innerHTML='';fb.append(h('div',{class:'fb no'},'✕ Mảnh ghép này không thuộc ô đó.'))}
+   else{miss++;bump(s,'bad');fb.innerHTML='';fb.append(h('div',{class:'fb no'},'✕ Chưa đúng'))}
   };tr.append(h('td',{colspan:v.length>8?String(cols.length):'1'},s))});tb.append(tr)});
- box.append(h('p',{class:'hint'},'Chọn một mảnh ghép, rồi bấm vào ô phù hợp trong bảng.'),h('div',{class:'board slots'},tb),h('div',{class:'col',style:'margin-top:10px'},h('h4',null,'MẢNH GHÉP')),tk,fb);
+ box.append(h('div',{class:'board slots'},tb),h('div',{class:'col',style:'margin-top:10px'},h('h4',null,'MẢNH GHÉP')),tk,fb);
 }
 
 // 6) Phán quyết từng tình huống
@@ -550,7 +604,7 @@ function judgeGame(box,{choices,cases},done){
   list.forEach(o=>{const b=h('button',{class:'opt'},o.t);b.onclick=()=>{
    [...opts.children].forEach(x=>x.disabled=true);
    if(o.c){b.classList.add('ok')}else{miss++;b.classList.add('bad');[...opts.children][list.findIndex(x=>x.c)].classList.add('ok')}
-   area.append(h('div',{class:'fb '+(o.c?'good':'no')},(o.c?'✓ Chính xác. ':'✕ Chưa đúng. ')+c.why));
+   area.append(h('div',{class:'fb '+(o.c?'good':'no')},o.c?'✓ Chính xác':'✕ Chưa đúng · Đáp án đúng: '+list.find(x=>x.c).t));
    const nb=h('button',{class:'btn',style:'margin-top:12px',onclick:()=>{i++;if(i<cases.length)ask();else{area.innerHTML='';area.append(h('div',{class:'fb good'},`✓ Hoàn thành ${cases.length} tình huống – đúng ${cases.length-miss}/${cases.length}.`));done()}}},i<cases.length-1?'Tình huống tiếp →':'Hoàn tất →');
    area.append(nb);nb.focus({preventScroll:true});
   };opts.append(b)});
@@ -567,7 +621,7 @@ function consoleGame(box,{mods,tickets},done){
  const right=h('div');
  box.append(h('div',{class:'console'},h('div',null,h('div',{class:'col'},h('h4',null,'BẢNG ĐIỀU KHIỂN · 10 QUYỀN CỦA BMBH')),panel),right));
  function ticket(){
-  right.innerHTML='';phase=1;const t=order[i];
+  right.innerHTML='';phase=1;const t=order[i];[...panel.children].forEach(x=>{x.classList.remove('lit');x.disabled=false});
   const q=h('div',{class:'queue'});order.forEach((_,k)=>q.append(h('i',{class:k<i?'on':k===i?'now':''})));
   right.append(h('div',{class:'ticket'},h('div',{class:'k'},`YÊU CẦU ${i+1}/${order.length}`),h('p',null,t.t),h('div',{class:'who'},t.who||''),q),
    h('div',{class:'q'},'① Kích hoạt quyền nào trên bảng điều khiển để đáp ứng yêu cầu này?'));
@@ -575,16 +629,16 @@ function consoleGame(box,{mods,tickets},done){
  function pick(id,b){
   if(phase!==1||i>=order.length)return;const t=order[i];
   if(id===t.mod){phase=2;b.classList.add('lit');b.disabled=true;rule(t)}
-  else{bump(b,'bad');const old=right.querySelector('.fb.no');if(old)old.remove();right.append(h('div',{class:'fb no'},'✕ Chưa đúng quyền. Đọc lại nhu cầu của khách hàng.'))}
+  else{phase=2;bump(b,'bad');const cb=panel.children[mods.findIndex(m=>m.id===t.mod)];cb.classList.add('lit');right.append(h('div',{class:'fb no'},'✕ Chưa đúng · Quyền đúng: '+mods.find(m=>m.id===t.mod).t));rule(t,true)}
  }
- function rule(t){
-  const old=right.querySelector('.fb.no');if(old)old.remove();
-  right.append(h('div',{class:'fb good'},'✓ Đúng quyền: '+mods.find(m=>m.id===t.mod).t),h('div',{class:'q'},'② '+t.rq));
+ function rule(t,wrong){
+  if(!wrong)right.append(h('div',{class:'fb good'},'✓ Đúng quyền: '+mods.find(m=>m.id===t.mod).t));
+  right.append(h('div',{class:'q'},'② '+t.rq));
   const opts=h('div',{class:'opts'});const right_t=t.ro.find(z=>z.c).t;
   shuffle(t.ro).forEach(o=>{const b=h('button',{class:'opt'},o.t);b.onclick=()=>{
    [...opts.children].forEach(x=>x.disabled=true);
    if(o.c){score++;b.classList.add('ok')}else{b.classList.add('bad');[...opts.children].find(x=>x.textContent===right_t).classList.add('ok')}
-   right.append(h('div',{class:'fb '+(o.c?'good':'no')},(o.c?'✓ Chính xác. ':'✕ Chưa đúng. ')+t.why));
+   right.append(h('div',{class:'fb '+(o.c?'good':'no')},o.c?'✓ Chính xác':'✕ Chưa đúng · Đáp án đúng: '+right_t));
    const nb=h('button',{class:'btn',style:'margin-top:12px',onclick:()=>{i++;if(i<order.length)ticket();else{right.innerHTML='';right.append(h('div',{class:'ticket'},h('div',{class:'k'},'HOÀN TẤT'),h('p',null,`Đã xử lý ${order.length}/${order.length} yêu cầu · Nắm đúng quy định ${score}/${order.length} lần.`)));done()}}},i<order.length-1?'Yêu cầu tiếp theo →':'Hoàn tất →');
    right.append(nb);nb.focus({preventScroll:true});
   };opts.append(b)});
@@ -605,7 +659,7 @@ bv:{id:'bv',icon:'🛡️',eb:'TỌA ĐỘ 01 · KÍCH HOẠT LÁ CHẮN',name:'
    right:[{id:'a',t:'Chi trả toàn bộ Phí BH Cơ Bản và Phí BH Đóng Thêm đã đóng, không có lãi'},{id:'b',t:'25% STBH + GTTKHĐ'},{id:'c',t:'50% STBH + GTTKHĐ'},{id:'d',t:'75% STBH + GTTKHĐ'},{id:'e',t:'100% STBH + GTTKHĐ'},{id:'f',t:'Giá trị lớn hơn giữa (100% STBH hoặc GTTKCB) + GTTKĐT (nếu có)'}],
    pairs:{1:'a',2:'b',3:'c',4:'d',5:'e',6:'f'}},d),
   take:['Tất cả các mức đều khấu trừ các khoản rút tiền và (các) Khoản Nợ, nếu có.','GTTKHĐ = GTTKCB + GTTKĐT; tính bằng số lượng đơn vị quỹ tại ngày NĐBH tử vong × giá đơn vị quỹ vào ngày định giá kế tiếp sau ngày QLBH được chấp thuận chi trả.','Lưu ý các mức chi trả đối với trẻ em dưới 4 tuổi.']},
- {step:'QLBH TTTBVV',title:'Quyền lợi bảo hiểm Thương tật toàn bộ vĩnh viễn',intro:'Gồm QLBH TTTBVV Do Ung Thư Tuyến Giáp Giai Đoạn Sớm và QLBH TTTBVV Không Do Ung Thư Tuyến Giáp Giai Đoạn Sớm. Đưa từng đặc điểm vào đúng quyền lợi.',
+ {step:'QLBH TTTBVV',title:'Quyền lợi bảo hiểm Thương tật toàn bộ vĩnh viễn',intro:'Gồm QLBH TTTBVV Do Ung Thư Tuyến Giáp Giai Đoạn Sớm và QLBH TTTBVV Không Do Ung Thư Tuyến Giáp Giai Đoạn Sớm. Kéo từng đặc điểm vào đúng quyền lợi.',
   run:(b,d)=>sortGame(b,{bins:[{t:'QLBH TTTBVV Do UTTG Giai Đoạn Sớm',short:'Do UTTG GĐS',s:'Do Ung Thư Tuyến Giáp Giai Đoạn Sớm'},{t:'QLBH TTTBVV Không Do UTTG Giai Đoạn Sớm',short:'Không Do UTTG GĐS',s:'Không Do Ung Thư Tuyến Giáp Giai Đoạn Sớm'}],
    cards:[
     {t:'Chi trả giá trị nhỏ hơn giữa 10% STBH hoặc 100 triệu đồng',b:0},
@@ -629,11 +683,8 @@ bv:{id:'bv',icon:'🛡️',eb:'TỌA ĐỘ 01 · KÍCH HOẠT LÁ CHẮN',name:'
     {q:'Tổng QLBH được chấp thuận chi trả là?',o:[{t:'1 tỷ 110 triệu đồng (110% STBH + GTTKHĐ)',c:1},{t:'1 tỷ 10 triệu đồng (100% STBH + GTTKHĐ)',w:'Chưa cộng QLBH TTTBVV Do UTTG GĐS đã được chi trả.'},{t:'1 tỷ 100 triệu đồng (110% STBH)',w:'Còn thiếu GTTKHĐ.'}],ok:'Tổng QLBH được chấp thuận chi trả = 1 tỷ 110 triệu đồng (110% STBH + GTTKHĐ).',chip:'Tổng = 110% STBH + GTTKHĐ'}
    ]},d),
   take:['Quyền lợi bảo vệ lên đến 110% STBH: 10% STBH (tối đa 100 triệu đồng) cho QLBH TTTBVV Do UTTG GĐS + 100% STBH cho QLBH Tử vong/TTTBVV Không Do UTTG GĐS.','Prudential chỉ chi trả cho một trong hai QLBH Tử Vong hoặc QLBH TTTBVV Không Do UTTG GĐS.','Mức chi trả tối đa trên tất cả (các) HĐBH có cùng QLBH TTTBVV Do UTTG GĐS, áp dụng cho cùng một NĐBH: 100 triệu đồng hoặc mức cao nhất nếu có HĐBH quy định cao hơn.']},
- {step:'Sản phẩm bán cùng',title:'Bảo vệ gia đình với các sản phẩm bảo hiểm bán cùng',intro:'Nối mã sản phẩm với tên sản phẩm trong Bộ sản phẩm bảo hiểm bán cùng.',
-  run:(b,d)=>matchDefer(b,{lh:'MÃ SẢN PHẨM',rh:'TÊN SẢN PHẨM',
-   left:[{id:1,t:'ADD9'},{id:2,t:'TLR9'},{id:3,t:'OPW8'},{id:4,t:'CIR9'},{id:5,t:'CIW9'},{id:6,t:'HSR9'},{id:7,t:'HCR9'}],
-   right:[{id:'a',t:'Bảo Hiểm Tai Nạn'},{id:'b',t:'Bảo Hiểm Nhân Thọ Có Kỳ Hạn'},{id:'c',t:'Bảo Hiểm Miễn đóng phí'},{id:'d',t:'Bảo Hiểm Bệnh Lý Nghiêm Trọng'},{id:'e',t:'BH Hỗ Trợ Đóng Phí Bệnh Lý Nghiêm Trọng'},{id:'f',t:'BH Hỗ Trợ Viện Phí Mở Rộng'},{id:'g',t:'PRUKhỏe Linh Hoạt'}],
-   pairs:{1:'a',2:'b',3:'c',4:'d',5:'e',6:'f',7:'g'}},d),
+ {step:'Sản phẩm bán cùng',title:'Bảo vệ gia đình với các sản phẩm bảo hiểm bán cùng',intro:'Khám phá Bộ sản phẩm bảo hiểm bán cùng.',
+  run:(b,d)=>productExplore(b,{names:['Bảo Hiểm Tai Nạn','Bảo Hiểm Nhân Thọ Có Kỳ Hạn','Bảo Hiểm Miễn đóng phí','Bảo Hiểm Bệnh Lý Nghiêm Trọng','BH Hỗ Trợ Đóng Phí Bệnh Lý Nghiêm Trọng','BH Hỗ Trợ Viện Phí Mở Rộng','PRUKhỏe Linh Hoạt']},d),
   take:['Gia tăng hỗ trợ tài chính cho bản thân và gia đình trước những rủi ro trong cuộc sống.','Ổn định và đảm bảo tài chính trọn vẹn cho những kế hoạch tương lai.','Bảo vệ toàn diện và đầy đủ cho bản thân và cả gia đình.']}
  ]},
 
@@ -641,7 +692,7 @@ bv:{id:'bv',icon:'🛡️',eb:'TỌA ĐỘ 01 · KÍCH HOẠT LÁ CHẮN',name:'
 dt:{id:'dt',icon:'📈',eb:'TỌA ĐỘ 02 · KIẾN TẠO GIÁ TRỊ',name:'Quyền lợi đầu tư & quyền lợi thưởng khác',badge:'Giá trị tài khoản đã được kiến tạo!',
  doneText:'Bạn đã hoàn thành 4 quyền lợi: Quyền lợi đầu tư vào các Quỹ Liên Kết Đơn Vị, Quyền lợi đáo hạn hợp đồng, Quyền lợi Thưởng Tăng Trưởng và Quyền lợi Thưởng Gắn Kết.',
  missions:[
- {step:'Quỹ LKĐV',title:'Quyền lợi đầu tư vào các Quỹ Liên Kết Đơn Vị',intro:'BMBH lựa chọn quỹ tùy theo kỳ vọng lợi nhuận và khả năng chấp nhận rủi ro. Xếp 7 Quỹ PRUlink theo rủi ro đầu tư và lợi nhuận kỳ vọng.',
+ {step:'Quỹ LKĐV',title:'Quyền lợi đầu tư vào các Quỹ Liên Kết Đơn Vị',intro:'BMBH lựa chọn quỹ tùy theo kỳ vọng lợi nhuận và khả năng chấp nhận rủi ro. Ghép 7 Quỹ PRUlink với mức độ rủi ro đầu tư / lợi nhuận kỳ vọng.',
   run:(b,d)=>ladderGame(b,{levels:['RẤT THẤP','THẤP','TRUNG BÌNH THẤP','TRUNG BÌNH','TRUNG BÌNH CAO','CAO','CAO'],
    items:[{t:'PRUlink Bảo Toàn',rank:1},{t:'PRUlink Trái phiếu VN',rank:2},{t:'PRUlink Bền vững',rank:3},{t:'PRUlink Cân bằng',rank:4},{t:'PRUlink Tăng trưởng',rank:5},{t:'PRUlink Cổ phiếu VN',rank:6},{t:'PRUlink Tương Lai Xanh',rank:6}]},d),
   take:['BMBH được quyền lựa chọn đầu tư Phí BHCB và Phí BHĐT vào các Quỹ LKĐV do Prudential thành lập, tùy theo kỳ vọng lợi nhuận và khả năng chấp nhận rủi ro của BMBH.','BMBH được hưởng toàn bộ kết quả đầu tư và chịu toàn bộ rủi ro đầu tư từ (các) Quỹ LKĐV đã lựa chọn.','7 Quỹ PRUlink: đa dạng danh mục & lĩnh vực đầu tư, mức độ rủi ro khác nhau, lợi nhuận kỳ vọng khác nhau.']},
@@ -723,20 +774,22 @@ function reviewIntro(){
  const st=$('#rvStage');st.innerHTML='';
  st.append(h('div',{class:'done'},
   h('div',{class:'medal'},'🏆'),
-  h('div',{class:'chip'},'20 THỬ THÁCH · BỘ CÂU HỎI ÔN TẬP'),
+  h('div',{class:'chip'},'15 THỬ THÁCH · BỘ CÂU HỎI ÔN TẬP'),
   h('h3',null,'Chặng cuối: Chinh phục hành trình'),
-  h('p',null,'20 câu ngẫu nhiên từ bộ câu hỏi, bao phủ 3 nhóm quyền lợi: 6 Bảo vệ · 5 Đầu tư · 9 Linh hoạt.'),
+  h('p',null,'15 câu hỏi, bao phủ 3 nhóm quyền lợi: 6 Bảo vệ · 3 Đầu tư · 6 Linh hoạt.'),
+  h('div',{class:'guide',style:'text-align:left'},h('b',null,'🎮 Cách chơi'),h('span',null,'Chạm 1 đáp án cho mỗi câu. Nếu chưa đúng, đáp án đúng sẽ hiện ra. Bấm “Câu tiếp theo” để đi tiếp.')),
   h('p',null,'Mỗi câu đúng +100 điểm · Từ câu đúng liên tiếp thứ 3 trở đi: thưởng thêm +20 điểm mỗi câu.'),
   S.best?h('p',null,h('b',null,'Kỷ lục của bạn: '+S.best+' điểm')):null,
   h('div',{class:'actions',style:'justify-content:center'},h('button',{class:'btn',onclick:startReview},'Bắt đầu chinh phục →'))));
 }
-function pick(pool,n){return shuffle(POOLS[pool]).slice(0,n).map(id=>({...BY.get(id),tag:pool}))}
-function startReview(){R={qs:shuffle([...pick('bv',6),...pick('dt',5),...pick('lh',9)]),i:0,score:0,streak:0,best:0,res:[]};askR()}
+const REVIEW_IDS={bv:[11,13,14,57,60,61],dt:[26,27,28],lh:[29,40,44,48,49,50]};
+function pick(pool){return REVIEW_IDS[pool].map(id=>({...BY.get(id),tag:pool}))}
+function startReview(){R={qs:shuffle([...pick('bv'),...pick('dt'),...pick('lh')]),i:0,score:0,streak:0,best:0,res:[]};askR()}
 function askR(){
  const st=$('#rvStage');st.innerHTML='';const q=R.qs[R.i];
  const trail=h('div',{class:'trail'});R.qs.forEach((_,k)=>trail.append(h('i',{class:k<R.i?(R.res[k]?'ok':'no'):k===R.i?'now':''})));
  const sc=h('b',null,String(R.score));
- st.append(h('div',{class:'hud'},h('span',null,'Câu ',h('b',null,(R.i+1)+'/20')),h('span',{class:'streak'},R.streak>=2?'🔥 Chuỗi '+R.streak:''),h('span',null,'Điểm ',sc)),trail);
+ st.append(h('div',{class:'hud'},h('span',null,'Câu ',h('b',null,(R.i+1)+'/'+R.qs.length)),h('span',{class:'streak'},R.streak>=2?'🔥 Chuỗi '+R.streak:''),h('span',null,'Điểm ',sc)),trail);
  const card=h('div',{class:'qcard'},h('span',{class:'qtag'},TAG[q.tag]),h('div',{class:'qtext'},q.q));
  const opts=h('div',{class:'opts'});
  q.options.forEach((o,k)=>{const b=h('button',{class:'opt'},o);b.onclick=()=>{
@@ -751,16 +804,16 @@ function askR(){
 }
 function resultR(){
  const right=R.res.filter(Boolean).length;
- const title=right>=19?'Bậc thầy Tọa độ Vững Tiến':right>=16?'Nhà chinh phục Vững Tiến':right>=12?'Nhà khám phá kiên định':'Nhà thám hiểm tập sự';
- const icon=right>=19?'🏆':right>=16?'🥇':right>=12?'🧭':'🗺️';
+ const title=right>=14?'Bậc thầy Tọa độ Vững Tiến':right>=12?'Nhà chinh phục Vững Tiến':right>=9?'Nhà khám phá kiên định':'Nhà thám hiểm tập sự';
+ const icon=right>=14?'🏆':right>=12?'🥇':right>=9?'🧭':'🗺️';
  const newBest=R.score>(S.best||0);if(newBest)S.best=R.score;S.done.rv=true;save();
  const st=$('#rvStage');st.innerHTML='';
  const missed=R.qs.map((q,k)=>({q,ok:R.res[k]})).filter(x=>!x.ok);
  st.append(h('div',{class:'done'},
   h('div',{class:'medal'},icon),h('div',{class:'chip'},'DANH HIỆU'+(newBest?' · KỶ LỤC MỚI!':'')),
   h('h3',null,title),h('div',{class:'score'},R.score+' điểm'),
-  h('p',null,`Đúng ${right}/20 câu · Chuỗi dài nhất: ${R.best} câu`),
-  h('div',{class:'actions',style:'justify-content:center'},h('button',{class:'btn',onclick:startReview},'↻ Thử bộ câu hỏi khác'),h('button',{class:'btn ghost',onclick:()=>go('home')},'Về bản đồ')),
+  h('p',null,`Đúng ${right}/${R.qs.length} câu · Chuỗi dài nhất: ${R.best} câu`),
+  h('div',{class:'actions',style:'justify-content:center'},h('button',{class:'btn',onclick:startReview},'↻ Chơi lại'),h('button',{class:'btn ghost',onclick:()=>go('home')},'Về bản đồ')),
   missed.length?h('div',{class:'missed'},h('h4',{style:'margin:10px 0 0'},'📌 Xem lại các câu chưa đúng ('+missed.length+')'),missed.map(x=>h('div',null,h('b',null,'['+TAG[x.q.tag]+'] '+x.q.q),'Đáp án đúng: ',h('span',null,x.q.options[x.q.correct])))):null));
 }
 
